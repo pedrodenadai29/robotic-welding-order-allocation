@@ -6,6 +6,14 @@
 
 Python tools for allocating production orders to welding robots, generating daily utilization reports and tracking the historical share of orders assigned to automation. Published inputs are synthetic.
 
+## Which orders fit today’s schedule?
+
+1. Check part codes and unit times in the CSV before loading orders from the ODS schedule. Preserve leading zeros in both sources.
+2. Run the allocation. Compatibility rules limit eligible robots and accumulated processing time guides load balancing.
+3. Check unassigned orders and free minutes per robot in the daily report. The historical share of automated orders measures something different from equipment utilization.
+
+**Explore the code** · [Relatorio-das-Ordens-dos-Robos.py](Relatorio-das-Ordens-dos-Robos.py)
+
 ## Features
 
 - Rule-based allocation across nine configured robots, with specific equipment rules and load balancing by accumulated time.
@@ -42,4 +50,4 @@ The allocation uses configured rules and times, not a live ERP/APS connection or
 
 [Daily allocation](Relatorio-das-Ordens-dos-Robos.py) · [Historical analysis](Grafico-da-Utilizacao-dos-Robos.py) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
+For configuration details and limitations in Portuguese, see [README.pt-BR.md](README.pt-BR.md).
