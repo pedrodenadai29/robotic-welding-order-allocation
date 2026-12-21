@@ -1,16 +1,38 @@
 # Robotic Welding Order Allocation
 
+![Python](https://img.shields.io/badge/Python-16324F?style=flat-square) ![Pandas](https://img.shields.io/badge/Pandas-096B66?style=flat-square) ![Matplotlib](https://img.shields.io/badge/Matplotlib-365B89?style=flat-square) ![PDF](https://img.shields.io/badge/PDF-635084?style=flat-square)
+
 [Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/robotic-welding-order-allocation/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
 ## Overview
 
 Python tools for allocating production orders to welding robots, generating daily utilization reports and tracking the historical share of orders assigned to automation. Published inputs are synthetic.
 
+## Worked example
+
+Robot workload depends on duration. Counting orders alone can make an uneven schedule look balanced.
+
+| Scenario | How to read it |
+| --- | --- |
+| Robot A: two 240-minute orders | 480 of 528 minutes used. 48 minutes remain. |
+| Robot B: four 90-minute orders | 360 of 528 minutes used. 168 minutes remain, subject to compatibility with the next part. |
+
 ## Which orders fit today’s schedule?
 
 1. Check part codes and unit times in the CSV before loading orders from the ODS schedule. Preserve leading zeros in both sources.
 2. Run the allocation. Compatibility rules limit eligible robots and accumulated processing time guides load balancing.
 3. Check unassigned orders and free minutes per robot in the daily report. The historical share of automated orders measures something different from equipment utilization.
+
+## Workflow
+
+```mermaid
+flowchart TD
+    A["ODS orders"] --> D["Allocation"]
+    B["CSV times"] --> D
+    C["Robot rules"] --> D
+    D --> E["Daily load"]
+    D --> F["Unassigned"]
+```
 
 **Explore the code** · [Relatorio-das-Ordens-dos-Robos.py](Relatorio-das-Ordens-dos-Robos.py)
 
@@ -49,5 +71,3 @@ The allocation uses configured rules and times, not a live ERP/APS connection or
 ## Project documentation
 
 [Daily allocation](Relatorio-das-Ordens-dos-Robos.py) · [Historical analysis](Grafico-da-Utilizacao-dos-Robos.py) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
-
-For configuration details and limitations in Portuguese, see [README.pt-BR.md](README.pt-BR.md).
