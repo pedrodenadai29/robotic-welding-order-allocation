@@ -6,6 +6,14 @@
 
 Ferramentas em Python para distribuir ordens de produção entre robôs de solda, gerar relatórios diários de ocupação e acompanhar historicamente o percentual de ordens direcionadas à automação. A publicação utiliza exemplos sintéticos.
 
+## Quais ordens cabem na programação do dia?
+
+1. Confira os códigos de peças e os tempos unitários do CSV antes de carregar as ordens da programação ODS. Preserve os zeros à esquerda nas duas fontes.
+2. Execute a distribuição. As regras de compatibilidade restringem os robôs elegíveis e os tempos acumulados orientam o balanceamento da carga.
+3. Confira as ordens sem alocação e os minutos livres por robô no relatório diário. O histórico mostra a participação da automação nas ordens, uma medida diferente da ocupação de cada equipamento.
+
+**Para explorar o código** · [Relatorio-das-Ordens-dos-Robos.py](Relatorio-das-Ordens-dos-Robos.py)
+
 ## Funcionalidades
 
 ### Distribuição diária
@@ -104,6 +112,6 @@ O script gera o gráfico consolidado `Grafico-da-Utilização-dos-Robos.png` na 
 - A distribuição é baseada nas regras do script e nos tempos cadastrados; não representa integração em tempo real com APS ou ERP.
 - A base CSV versionada é demonstrativa. Antes de usar resultados no planejamento, valide os códigos, tempos e regras vigentes no ambiente autorizado.
 
-## Dados e publicação — 13/12/2026
+## Dados e publicação
 
 Os arquivos de entrada versionados são exemplos sintéticos e os robôs da demonstração utilizam identificadores genéricos. Imagens, PDFs e planilhas operacionais anteriores foram retirados da árvore atual. Gráficos e relatórios podem ser gerados localmente. Dados reais devem permanecer em pasta local fora do Git. A remoção da versão atual **não remove cópias dos commits antigos**; a auditoria de histórico registra essa pendência separadamente.
