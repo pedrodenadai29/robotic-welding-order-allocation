@@ -1,16 +1,42 @@
 # Distribuição de Ordens de Produção para Robôs de Solda
 
+![Python](https://img.shields.io/badge/Python-16324F?style=flat-square) ![Pandas](https://img.shields.io/badge/Pandas-096B66?style=flat-square) ![Matplotlib](https://img.shields.io/badge/Matplotlib-365B89?style=flat-square) ![PDF](https://img.shields.io/badge/PDF-635084?style=flat-square)
+
 **Demonstração:** Scripts Python locais com exemplos CSV e ODS sintéticos.
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/robotic-welding-order-allocation/actions)
+[English](README.md) · [GitHub Actions](https://github.com/pedrodenadai29/robotic-welding-order-allocation/actions)
 
 Ferramentas em Python para distribuir ordens de produção entre robôs de solda, gerar relatórios diários de ocupação e acompanhar historicamente o percentual de ordens direcionadas à automação. A publicação utiliza exemplos sintéticos.
+
+## Exemplo ilustrativo
+
+A carga de um robô depende da duração de cada ordem. Contar ordens pode sugerir equilíbrio mesmo quando há pouca capacidade disponível.
+
+| Situação | Como interpretar |
+| --- | --- |
+| Robô A: 2 ordens de 240 min | 480 de 528 min ocupados. Restam 48 min. |
+| Robô B: 4 ordens de 90 min | 360 de 528 min ocupados. Restam 168 min, sujeitos à compatibilidade da próxima peça. |
+
+## Demonstração visual
+
+![Prévia de Distribuição de Ordens de Produção para Robôs de Solda](https://raw.githubusercontent.com/pedrodenadai29/pedrodenadai29/62da3233e672928a9a16a955457846fcb3aaae50/docs/previews/distribuicao-ordens-robos.jpg)
 
 ## Quais ordens cabem na programação do dia?
 
 1. Confira os códigos de peças e os tempos unitários do CSV antes de carregar as ordens da programação ODS. Preserve os zeros à esquerda nas duas fontes.
 2. Execute a distribuição. As regras de compatibilidade restringem os robôs elegíveis e os tempos acumulados orientam o balanceamento da carga.
 3. Confira as ordens sem alocação e os minutos livres por robô no relatório diário. O histórico mostra a participação da automação nas ordens, uma medida diferente da ocupação de cada equipamento.
+
+## Fluxo de trabalho
+
+```mermaid
+flowchart TD
+    A["Ordens ODS"] --> D["Alocação"]
+    B["Tempos CSV"] --> D
+    C["Regras por robô"] --> D
+    D --> E["Carga diária"]
+    D --> F["Sem alocação"]
+```
 
 **Para explorar o código** · [Relatorio-das-Ordens-dos-Robos.py](Relatorio-das-Ordens-dos-Robos.py)
 
